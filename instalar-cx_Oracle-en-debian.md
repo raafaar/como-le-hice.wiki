@@ -1,4 +1,7 @@
-**NOTA todavía no lo resuelvo** me falta saber por qué si pongo LD_LIBRARY_PATH en /etc/environment, no lo reconoce y tengo que correr `export LD_LIBRARY_PATH=/opt/oracle/instantclient_12_1` manualmente antes de correr python.
+
+**NOTA todavía no lo resuelvo**
+me falta saber por qué si pongo LD_LIBRARY_PATH en /etc/environment, no lo reconoce y tengo que correr `export LD_LIBRARY_PATH=/opt/oracle/instantclient_12_1` manualmente antes de correr python.
+
 
 Para poder trabajar con Oracle en python, se necesita una librería llamada cx_Oracle
 Antes de instalar esa librería, se necesita instalar el cliente de oracle instantclient. Se necesita porque en realidad la librería cx_Oracle lo que hace es usar instantclient para realizar todas las operaciones.
