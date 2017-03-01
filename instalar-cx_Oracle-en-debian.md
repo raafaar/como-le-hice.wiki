@@ -22,4 +22,4 @@ como todavía no funcionaba, probé instalando el RPM con alien.
 		/usr/lib64/python2.7/site-packages/cx_Oracle-5.2.1-py2.7.egg-info
 		/usr/lib64/python2.7/site-packages/cx_Oracle.so
 
-Después de varios días de ocuparme en otras cosas (y de olvidar parte de lo que había hecho), lo intenté de nuevo. Esta vez agregué también la variable de entorno $LD_LIBRARY_PATH apuntando a /opt/oracle/instantclient_12_1 (mismo directorio que $ORACLE_HOME) y ejecuté ´pip install --user cx_Oracle´
+Después de varios días de ocuparme en otras cosas (y de olvidar parte de lo que había hecho), lo intenté de nuevo. Esta vez agregué también la variable de entorno $LD_LIBRARY_PATH apuntando a /opt/oracle/instantclient_12_1 (mismo directorio que $ORACLE_HOME) y ejecuté `pip install --user cx_Oracle`
