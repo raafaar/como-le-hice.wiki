@@ -4,10 +4,10 @@ Antes de instalar esa librería, se necesita instalar el cliente de oracle insta
 Para conseguir instalar cx_Oracle hice muchos intentos y realmente no sé qué de todo lo que hice, fue lo que dio resultado.
 
 Al final supogo que sólo necesité esto:
-  instalar instantclient_12_1: instalando dos paquetes, instantclient-basic-linux.x64-12[...].zip e instantclient-sqlplus-linux.x64-12[...].zip).
-  $ORACLE_HOME apuntando a /opt/oracle/instantclient_12_1
-  $LD_LIBRARY_PATH apuntando a /opt/oracle/instantclient_12_1 (mismo directorio que $ORACLE_HOME)
-  pip install --user cx_Oracle
+    instalar instantclient_12_1: instalando dos paquetes, instantclient-basic-linux.x64-12[...].zip e instantclient-sqlplus-linux.x64-12[...].zip).
+    $ORACLE_HOME apuntando a /opt/oracle/instantclient_12_1
+    $LD_LIBRARY_PATH apuntando a /opt/oracle/instantclient_12_1 (mismo directorio que $ORACLE_HOME)
+    pip install --user cx_Oracle
 
 Primero, instalé instantclient_11_2 (instalando dos paquetes, instantclient-basic-linux.x64-11.2.0.4.0.zip e instantclient-sqlplus-linux.x64-11.2.0.4.0.zip).
 
