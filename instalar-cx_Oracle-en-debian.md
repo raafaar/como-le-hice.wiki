@@ -3,19 +3,23 @@ Antes de instalar esa librería, se necesita instalar el cliente de oracle insta
 
 Para conseguir instalar cx_Oracle hice muchos intentos y realmente no sé qué de todo lo que hice, fue lo que dio resultado.
 
-Primero, instalé instantclient_11_2 (instalando dos paquetes, instantclient-basic-linux.x64-11.2.0.4.0.zip e instantclient-sqlplus-linux.x64-11.2.0.4.0.zip)
+Primero, instalé instantclient_11_2 (instalando dos paquetes, instantclient-basic-linux.x64-11.2.0.4.0.zip e instantclient-sqlplus-linux.x64-11.2.0.4.0.zip).
+
+También puse la variable de entorno $ORACLE_HOME apuntando a /opt/oracle/instantclient_12_1 (donde puse el contenido de los dos .zip que descargué de la página de oracle)
 
 Cuando corría ´pip install cx_Oracle´, seguía sin encontrar instantclient, por eso después de buscar casos similares, encontré que había que usar instantclient_12_1, así que lo instalé también.
 
-como todavía no funcionaba, probé con 
+como todavía no funcionaba, probé instalando el RPM con alien.
 [http://stackoverflow.com/questions/11245985/easy-install-cx-oracle-python-package-on-windows]: 
-				$ sudo alien -i ~/Downloads/sw/oracle/cx_Oracle-5.2.1-12c-py27-1.x86_64.rpm 
-					dpkg --no-force-overwrite -i cx-oracle_5.2.1-2_amd64.deb
-				Selecting previously unselected package cx-oracle.
-				(Reading database ... 177261 files and directories currently installed.)
-				Unpacking cx-oracle (from cx-oracle_5.2.1-2_amd64.deb) ...
-				Setting up cx-oracle (5.2.1-2) ...
-			intalación en:
-				/usr/share/doc/cx_Oracle-5.2.1
-				/usr/lib64/python2.7/site-packages/cx_Oracle-5.2.1-py2.7.egg-info
-				/usr/lib64/python2.7/site-packages/cx_Oracle.so
+	$ sudo alien -i ~/Downloads/sw/oracle/cx_Oracle-5.2.1-12c-py27-1.x86_64.rpm 
+	dpkg --no-force-overwrite -i cx-oracle_5.2.1-2_amd64.deb
+	Selecting previously unselected package cx-oracle.
+	(Reading database ... 177261 files and directories currently installed.)
+	Unpacking cx-oracle (from cx-oracle_5.2.1-2_amd64.deb) ...
+	Setting up cx-oracle (5.2.1-2) ...
+	intalación en:
+		/usr/share/doc/cx_Oracle-5.2.1
+		/usr/lib64/python2.7/site-packages/cx_Oracle-5.2.1-py2.7.egg-info
+		/usr/lib64/python2.7/site-packages/cx_Oracle.so
+
+Después de varios días de ocuparme en otras cosas (y de olvidar parte de lo que había hecho), lo intenté de nuevo. Esta vez agregué también la variable de entorno $LD_LIBRARY_PATH apuntando a /opt/oracle/instantclient_12_1 (mismo directorio que $ORACLE_HOME) y ejecuté ´pip install --user cx_Oracle´
