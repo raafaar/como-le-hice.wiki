@@ -1,6 +1,3 @@
-
-
-
 Para poder trabajar con Oracle en python, se necesita una librería llamada cx_Oracle
 Antes de instalar esa librería, se necesita instalar el cliente de oracle instantclient. Se necesita porque en realidad la librería cx_Oracle lo que hace es usar instantclient para realizar todas las operaciones.
 
@@ -12,11 +9,13 @@ Al final supogo que sólo necesité esto:
     $ORACLE_HOME apuntando a /opt/oracle/instantclient_12_1
     $LD_LIBRARY_PATH apuntando a /opt/oracle/instantclient_12_1 (mismo directorio que $ORACLE_HOME)
     pip install --user cx_Oracle
-Para establecer la variable de entorno LD_LIBRARY_PATH:
+
+**Para establecer la variable de entorno LD_LIBRARY_PATH:**
+
 1. crear el archivo `/etc/ld.so.conf.d/oracle.conf` conteniendo esta línea: `/opt/oracle/instantclient_12_1` (el path hacia el directorio donde está instantclient).
 1. correr `sudo ldconfig -v` para que haga efecto la configuración.
 
-
+## Lo que tuve que hacer
 Primero, instalé instantclient_11_2 (instalando dos paquetes, instantclient-basic-linux.x64-11.2.0.4.0.zip e instantclient-sqlplus-linux.x64-11.2.0.4.0.zip).
 
 También puse la variable de entorno $ORACLE_HOME apuntando a /opt/oracle/instantclient_12_1 (donde puse el contenido de los dos .zip que descargué de la página de oracle)
@@ -41,5 +40,4 @@ Después de varios días de ocuparme en otras cosas (y de olvidar parte de lo qu
 Era necesaria la opción `--user` porque estaba tratando de copiar archivos a directorios del sistema, también porque con sudo, me daba otro error y además leí que hay riesgo de seguridad corriendo pip con sudo ya que uno podría ejecutar código malicioso de setup.py con permisos de root.
 
 Para establecer la variable de entorno LD_LIBRARY_PATH en mi sistema (Debiam 7.9 wheezy)
-tenía que correr `export LD_LIBRARY_PATH=/opt/oracle/instantclient_12_1` manualmente antes de correr python porque poner la variable en /etc/environment no funcionaba (resulta que es un bug https://bugs.launchpad.net/ubuntu/+source/xorg/+bug/366728 )
-Resulta que para que funcionara, sólo me faltaba correr `sudo ldconfig -v`
+tenía que correr `export LD_LIBRARY_PATH=/opt/oracle/instantclient_12_1` manualmente antes de correr python porque poner la variable en /etc/environment no funcionaba (resulta que es un bug https://bugs.launchpad.net/ubuntu/+source/xorg/+bug/366728 ). Al final que para que funcionara, sólo me faltaba correr `sudo ldconfig -v`.
