@@ -41,3 +41,11 @@ Era necesaria la opción `--user` porque estaba tratando de copiar archivos a di
 
 Para establecer la variable de entorno LD_LIBRARY_PATH en mi sistema (Debiam 7.9 wheezy)
 tenía que correr `export LD_LIBRARY_PATH=/opt/oracle/instantclient_12_1` manualmente antes de correr python porque poner la variable en /etc/environment no funcionaba (resulta que es un bug https://bugs.launchpad.net/ubuntu/+source/xorg/+bug/366728 ). Al final que para que funcionara, sólo me faltaba correr `sudo ldconfig -v`.
+
+### Instalar en un virtualenv
+
+Para instalarlo en un entorno virtual con virtualenv, hice lo que dice en esta página
+https://perpetualprogrammers.wordpress.com/2016/04/30/installing-cx_oracle-in-a-virtualenv/
+en ella se explica cómo hacerle en windows, pero en debian es básicamente lo mismo: instalarlo en el sistema (de manera global) (cosa que ya hice) y copiar los archivos instalados al virtualenv.
+
+Para saber en dónde está instalado, en una terminal de python `import cx_Oracle` y después `cx_Oracle.__file__`.
